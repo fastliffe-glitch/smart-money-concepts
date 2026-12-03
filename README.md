@@ -180,6 +180,31 @@ export SMC_CREDIT=0
 
 This method will hide the credit message when you first import the library.
 
+## Dashboard MT5 de démonstration
+
+Le dépôt inclut un tableau de bord responsive (`web/`), une API (`app.py`) et un Expert Advisor MQL5 (`Experts/SMCDemoBridge.mq5`). Le pont transmet les données du compte, les positions et les opérations clôturées ; le tableau de bord affiche l'équité depuis la connexion du pont et permet d'envoyer des ordres au marché avec stop loss et take profit.
+
+**Le pont est strictement limité à un compte démo.** L'EA vérifie le mode du compte dans MT5 au démarrage puis avant chaque ordre ; l'API bloque les terminaux qui signalent un compte live et les ordres provenant d'un terminal déconnecté. Le volume est plafonné à 0,10 lot côté serveur et EA. Utilise d'abord un compte de démonstration et vérifie chaque paramètre dans MT5. Ce logiciel n'est pas un conseil financier.
+
+### Déploiement Render
+
+1. Pousse le dépôt sur GitHub, puis importe-le dans Render comme **Blueprint** afin qu'il lise `render.yaml`.
+2. Le Blueprint crée une application web Python et une base PostgreSQL persistante. Les plans `0.5c-512mb` et `0.5c-1g` sont payants ; vérifie les tarifs dans Render avant de confirmer le déploiement.
+3. Configure `APP_PASSWORD` dans les variables du service Render avec un mot de passe unique d'au moins 12 caractères. Render génère `SESSION_SECRET` et `TERMINAL_TOKEN`.
+4. Copie l'URL `https://…onrender.com` du service. Dans Render, récupère le `TERMINAL_TOKEN` généré pour le service ; ne le publie pas et ne le colle pas dans le tableau de bord web.
+
+### Connexion du PC Windows
+
+1. Ouvre `Experts/SMCDemoBridge.mq5` dans MetaEditor, compile-le et attache `SMCDemoBridge` à un graphique dans le terminal MT5 Windows connecté à un **compte démo**.
+2. Dans **Outils → Options → Expert Advisors**, autorise WebRequest et ajoute l'URL HTTPS de ton service Render.
+3. Dans les paramètres de l'EA, renseigne l'URL Render et `TERMINAL_TOKEN`. Active le trading algorithmique dans MT5. Le terminal doit rester ouvert et connecté pour recevoir les ordres envoyés depuis l'iPhone.
+4. Le symbole autorisé par défaut est `EURUSD`. Si ton broker emploie un suffixe, ajuste `MT5_ALLOWED_SYMBOLS` dans Render et sélectionne le même nom dans MT5.
+5. Ouvre l'URL Render sur l'iPhone et connecte-toi avec `APP_PASSWORD`. Vérifie que le statut indique **MT5 · démo connecté** avant d'envoyer un ordre.
+
+La connexion de l'EA utilise HTTPS et un jeton séparé du mot de passe du tableau de bord. N'inscris jamais le mot de passe de ton broker dans Render ou dans cette application. Les ordres en attente expirent après une minute ; si MT5 ne confirme pas un ordre transmis, vérifie d'abord son état dans MT5 avant d'utiliser le bouton de résolution manuelle. Cette résolution ne renvoie ni n'annule aucun ordre.
+
+Freqtrade n'est pas connecté à cette interface ; il cible les marchés crypto. Le pont décrit ici est dédié à MT5.
+
 ## Contributing
 
 Please feel free to contribute to the project. By creating your own indicators or improving the existing ones. If you are struggling to find something to do then please check out the issues tab for requested changes.

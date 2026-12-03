@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1017" />
+    <title>Connexion — SMC MT5 Démo</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/login.js" defer></script>
+  </head>
+  <body class="auth-page">
+    <main class="auth-card">
+      <a class="brand auth-brand" href="/" aria-label="SMC">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">smart<span>money</span></span>
+      </a>
+      <p class="eyebrow">ACCÈS PRIVÉ</p>
+      <h1>Connexion</h1>
+      <p class="auth-copy">Connecte-toi au tableau de bord de ton compte MT5 de démonstration.</p>
+      <form id="login-form" class="login-form">
+        <label for="password">Mot de passe du tableau de bord</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required autofocus />
+        <button class="submit-order" type="submit">Se connecter</button>
+        <p class="auth-error" id="login-error" role="alert" hidden></p>
+      </form>
+      <p class="auth-note">Cette application est réservée au trading démo. N’utilise pas un mot de passe de compte MT5 ici.</p>
+    </main>
+  </body>
+</html>

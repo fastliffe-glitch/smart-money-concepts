@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Tableau de bord mobile sécurisé pour suivre un compte MT5 de démonstration."
+    />
+    <meta name="theme-color" content="#0b1017" />
+    <title>SMC — MT5 Démo</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigation principale">
+        <a class="brand" href="#overview" aria-label="SMC, accueil">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name">smart<span>money</span></span>
+        </a>
+        <p class="nav-label">Espace de travail</p>
+        <nav class="main-nav">
+          <a class="nav-link active" href="#overview">
+            <span class="nav-icon" aria-hidden="true">◫</span> Vue d’ensemble
+          </a>
+          <a class="nav-link" href="#positions">
+            <span class="nav-icon" aria-hidden="true">⌁</span> Positions
+          </a>
+          <a class="nav-link" href="#history">
+            <span class="nav-icon" aria-hidden="true">◷</span> Historique
+          </a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>MT5 démo uniquement</strong>
+            <span>Vérifié par l’Expert Advisor</span>
+          </div>
+        </div>
+        <p class="sidebar-footer">SMC Dashboard <span>v0.2</span></p>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span class="brand-name">smart<span>money</span></span>
+          </div>
+          <p class="breadcrumb">MT5 <span>/</span> Compte de démonstration</p>
+          <div class="topbar-actions">
+            <div class="topbar-status" id="terminal-status" data-state="offline" role="status">
+              <span class="status-dot" aria-hidden="true"></span>
+              MT5 · hors ligne
+            </div>
+            <button class="logout-button" id="logout-button" type="button">Déconnexion</button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <p class="eyebrow" id="last-update">COMPTE MT5</p>
+              <h1>Vue d’ensemble</h1>
+              <p class="muted" id="account-subtitle">Connecte le pont MT5 pour afficher les données réelles du compte démo.</p>
+            </div>
+            <span class="demo-banner">
+              <span aria-hidden="true">ⓘ</span>
+              Démo uniquement · aucun compte réel accepté
+            </span>
+          </section>
+
+          <div class="notice-banner" id="connection-notice" role="status">
+            Le tableau de bord attend le pont MT5 sur ton PC Windows. Aucune valeur fictive n’est affichée.
+          </div>
+          <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+          <section class="metrics-grid" aria-label="Résumé du compte MT5 démo">
+            <article class="metric-card">
+              <div class="metric-heading">
+                <span>Équité du compte</span>
+                <span class="metric-icon purple" aria-hidden="true">◈</span>
+              </div>
+              <p class="metric-value" id="account-equity">—</p>
+              <p class="metric-foot" id="equity-change">En attente du terminal MT5</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading">
+                <span>Solde</span>
+                <span class="metric-icon blue" aria-hidden="true">↗</span>
+              </div>
+              <p class="metric-value" id="account-balance">—</p>
+              <p class="metric-foot">Solde renvoyé par MT5</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading">
+                <span>Marge disponible</span>
+                <span class="metric-icon green" aria-hidden="true">⌁</span>
+              </div>
+              <p class="metric-value" id="account-margin">—</p>
+              <p class="metric-foot">Marge libre renvoyée par MT5</p>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading">
+                <span>Positions ouvertes</span>
+                <span class="metric-icon amber" aria-hidden="true">⏻</span>
+              </div>
+              <p class="metric-value" id="position-count">—</p>
+              <p class="metric-foot">Positions actuelles du compte démo</p>
+            </article>
+          </section>
+
+          <section class="content-grid" id="markets">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">PERFORMANCE DU COMPTE</p>
+                  <h2>Évolution de l’équité</h2>
+                </div>
+                <span class="tag" id="performance-period">HISTORIQUE MT5</span>
+              </div>
+              <div class="chart-wrap">
+                <svg
+                  class="price-chart"
+                  viewBox="0 0 640 220"
+                  role="img"
+                  aria-label="Courbe d’équité en attente des données du compte démo"
+                  preserveAspectRatio="none"
+                >
+                  <defs>
+                    <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#8b7bff" stop-opacity=".24" />
+                      <stop offset="100%" stop-color="#8b7bff" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path class="chart-grid" d="M0 25H640 M0 75H640 M0 125H640 M0 175H640" />
+                  <path id="chart-area" class="chart-area" d="" />
+                  <path id="chart-line" class="chart-line" d="" />
+                  <circle id="chart-point" class="chart-point" cx="0" cy="0" r="4" />
+                </svg>
+                <div class="chart-axis" aria-hidden="true">
+                  <span id="chart-start">Connexion</span>
+                  <span>Maintenant</span>
+                </div>
+              </div>
+              <p class="chart-disclaimer" id="chart-caption">La courbe commencera à la première connexion du compte démo ; le résultat net reste calculé depuis cette connexion.</p>
+            </article>
+
+            <article class="panel order-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="panel-kicker">EXÉCUTION MANUELLE</p>
+                  <h2>Nouvel ordre démo</h2>
+                </div>
+                <span class="tag">MT5 DÉMO</span>
+              </div>
+              <form id="order-form" class="order-form">
+                <label for="order-symbol">Symbole MT5</label>
+                <select id="order-symbol" name="symbol" required>
+                  <option value="EURUSD">EURUSD</option>
+                </select>
+
+                <fieldset class="side-picker">
+                  <legend>Sens de l’ordre</legend>
+                  <label class="side-option buy-option">
+                    <input type="radio" name="side" value="BUY" checked />
+                    <span>Achat</span>
+                  </label>
+                  <label class="side-option sell-option">
+                    <input type="radio" name="side" value="SELL" />
+                    <span>Vente</span>
+                  </label>
+                </fieldset>
+
+                <label for="order-volume">Volume (lots)</label>
+                <input id="order-volume" name="volume" type="number" min="0.01" max="0.10" step="0.01" value="0.01" required />
+                <div class="risk-fields">
+                  <div>
+                    <label for="order-sl">Stop loss (points)</label>
+                    <input id="order-sl" name="sl_points" type="number" min="20" max="20000" step="1" value="200" required />
+                  </div>
+                  <div>
+                    <label for="order-tp">Take profit (points)</label>
+                    <input id="order-tp" name="tp_points" type="number" min="20" max="20000" step="1" value="400" required />
+                  </div>
+                </div>
+                <button class="submit-order" id="submit-order" type="submit" disabled>Connecte MT5 pour envoyer</button>
+                <p class="form-help">Ordre au marché, uniquement en démo. Chaque ordre exige un stop loss et un take profit.</p>
+              </form>
+            </article>
+          </section>
+
+          <section class="panel activity-panel" id="positions">
+            <div class="panel-heading activity-heading">
+              <div>
+                <p class="panel-kicker">SYNCHRONISÉ AVEC MT5</p>
+                <h2>Positions ouvertes</h2>
+              </div>
+              <span class="tag" id="positions-tag">EN ATTENTE</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Symbole</th>
+                    <th scope="col">Sens</th>
+                    <th scope="col">Lots</th>
+                    <th scope="col">Ouverture</th>
+                    <th scope="col">Prix actuel</th>
+                    <th scope="col">SL / TP</th>
+                    <th scope="col">P&amp;L flottant</th>
+                  </tr>
+                </thead>
+                <tbody id="positions-body">
+                  <tr><td colspan="7" class="empty-row">Aucune donnée reçue de MT5.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel activity-panel" id="history">
+            <div class="panel-heading activity-heading">
+              <div>
+                <p class="panel-kicker">ORDRES ENVOYÉS DEPUIS LE TABLEAU DE BORD</p>
+                <h2>État des ordres</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Heure</th>
+                    <th scope="col">Symbole</th>
+                    <th scope="col">Sens</th>
+                    <th scope="col">Lots</th>
+                    <th scope="col">Statut</th>
+                    <th scope="col">Ticket / détail</th>
+                  </tr>
+                </thead>
+                <tbody id="commands-body">
+                  <tr><td colspan="6" class="empty-row">Aucun ordre envoyé depuis cette interface.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel activity-panel" id="deals">
+            <div class="panel-heading activity-heading">
+              <div>
+                <p class="panel-kicker">HISTORIQUE RAPPORTÉ PAR MT5</p>
+                <h2>Opérations clôturées récentes</h2>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Heure</th>
+                    <th scope="col">Symbole</th>
+                    <th scope="col">Sens</th>
+                    <th scope="col">Lots</th>
+                    <th scope="col">Résultat net</th>
+                    <th scope="col">Ticket</th>
+                  </tr>
+                </thead>
+                <tbody id="deals-body">
+                  <tr><td colspan="6" class="empty-row">Aucun historique reçu de MT5.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-footnote">La performance affichée commence à la première connexion du pont. Les données proviennent du compte MT5 démo.</p>
+          </section>
+
+          <footer class="page-footer">
+            <span>Mode démo imposé côté EA et côté serveur · volume maximal : 0,10 lot</span>
+            <a href="https://github.com/joshyattridge/smart-money-concepts" rel="noreferrer">Bibliothèque Smart Money Concepts</a>
+          </footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
